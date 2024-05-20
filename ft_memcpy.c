@@ -1,0 +1,30 @@
+#include "libft.h"
+
+void	*ft_memcpy(void *dest, const void *src, size_t n)
+{
+	size_t	i;
+	unsigned char	*str;
+	unsigned char	*s;
+
+	s = (unsigned char *)src;
+	str = (unsigned char *)dest;
+	i = 0;
+	while (i < n)
+	{
+		str[i] = s[i];
+		i++;
+	}
+	return (dest);
+}
+/*
+#include <stdio.h>
+
+int	main()
+{
+	const char	*source = "Ceci est un test";
+	char	destination[17];
+	printf("La source : %s\n", source);
+	ft_memcpy(destination, source, 20);
+	printf("La copie : %s\n", destination);
+	return (0);
+}*/
