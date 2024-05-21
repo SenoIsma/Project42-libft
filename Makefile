@@ -24,7 +24,11 @@ fclean: clean
 
 re: fclean $(NAME)
 
+so:
+	$(CC) -nostartfiles -fPIC $(CFLAGS) $(SRCS)
+	gcc -nostartfiles -shared -o libft.so $(OBJS)
+
 #bonus: $(OBJS) $(BONUS_OBJS)
 #	ar rcs $(NAME) $(OBJS) $(BONUS_OBJS)
 
-.PHONY: all clean fclean re #bonus
+.PHONY: all clean fclean re so #bonus
