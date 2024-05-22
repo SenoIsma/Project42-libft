@@ -6,7 +6,7 @@
 /*   By: ibouhlel <ibouhlel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/21 08:54:09 by ibouhlel          #+#    #+#             */
-/*   Updated: 2024/05/21 08:54:20 by ibouhlel         ###   ########.fr       */
+/*   Updated: 2024/05/21 14:34:14 by ibouhlel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@ void	*ft_memcpy(void *dest, const void *src, size_t n)
 	s = (unsigned char *)src;
 	str = (unsigned char *)dest;
 	i = 0;
+	if (dest == NULL && src == NULL)
+		return (NULL);
 	while (i < n)
 	{
 		str[i] = s[i];

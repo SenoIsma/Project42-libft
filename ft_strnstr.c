@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strnstr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ibouhlel <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: ibouhlel <ibouhlel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/20 18:29:59 by ibouhlel          #+#    #+#             */
-/*   Updated: 2024/05/20 18:30:06 by ibouhlel         ###   ########.fr       */
+/*   Updated: 2024/05/21 14:57:02 by ibouhlel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,25 +14,20 @@
 
 char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
 {
+	size_t	needle_len;
 	size_t	i;
-	size_t	j;
-	size_t	n_len;
-	char	*hay;
 
+	if (!*needle)
+		return ((char *)haystack);
+	needle_len = ft_strlen(needle);
 	i = 0;
-	hay = (char *)haystack;
-	n_len = ft_strlen(needle);
-	if (n_len == 0 || haystack == needle)
-		return (hay);
-	while (hay[i] != '\0' && i < len)
+	if (len == 0)
+		return (NULL);
+	while (haystack[i] && i + needle_len <= len)
 	{
-		j = 0;
-		while (hay[i + j] != '\0' && needle[j] != '\0'
-			&& hay[i + j] == needle[j] && i + j < len)
-			j++;
-		if (j == n_len)
-			return (hay + i);
+		if (ft_strncmp(haystack + i, needle, needle_len) == 0)
+			return ((char *)haystack + i);
 		i++;
 	}
-	return (0);
+	return (NULL);
 }

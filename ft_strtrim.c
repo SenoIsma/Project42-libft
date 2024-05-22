@@ -3,65 +3,39 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strtrim.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ibouhlel <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: ibouhlel <ibouhlel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/20 18:25:38 by ibouhlel          #+#    #+#             */
-/*   Updated: 2024/05/20 18:26:11 by ibouhlel         ###   ########.fr       */
+/*   Updated: 2024/05/21 15:20:57 by ibouhlel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static int	verif(char c, char const *set)
-{
-	int	i;
-
-	i = 0;
-	while (set[i] != '\0')
-	{
-		if (set[i] == c)
-			return (0);
-		i++;
-	}
-	return (1);
-}
-
-static int	ft_len(char const *s1, char const *set)
-{
-	int	i;
-	int	len;
-
-	i = 0;
-	len = 0;
-	while (s1[i] != '\0')
-	{
-		if (verif(s1[i], set) == 1)
-			len++;
-		i++;
-	}
-	return (len + 1);
-}
-
 char	*ft_strtrim(char const *s1, char const *set)
 {
 	int		i;
 	int		j;
+	int		len;
 	char	*str;
 
-	str = malloc(sizeof(char) * ft_len(s1, set));
-	if (!str)
+	if (!s1 || !set)
 		return (NULL);
-	ft_bzero(str, ft_len(s1, set));
 	i = 0;
 	j = 0;
-	while (s1[i] != '\0')
-	{
-		if (verif(s1[i], set) == 1)
-		{
-			str[j] = s1[i];
-			j++;
-		}
+	len = ft_strlen(s1);
+	while (s1[i] && ft_strchr(set, s1[i]))
 		i++;
-	}
+	while (len > 0 && ft_strchr(set, s1[len - 1]))
+		len--;
+	if (i >= len)
+		return (ft_strdup(""));
+	str = malloc(sizeof(char) * (len - i + 1));
+	if (!str)
+		return (NULL);
+	ft_bzero(str, len - i + 1);
+	while (i < len)
+		str[j++] = s1[i++];
+	str[j] = '\0';
 	return (str);
 }
