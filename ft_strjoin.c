@@ -6,7 +6,7 @@
 /*   By: ibouhlel <ibouhlel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/20 18:35:33 by ibouhlel          #+#    #+#             */
-/*   Updated: 2024/05/22 14:12:00 by ibouhlel         ###   ########.fr       */
+/*   Updated: 2024/05/22 15:16:10 by ibouhlel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,9 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	size_t	i;
 
 	i = 0;
-	len = ft_strlen(s1) + ft_strlen(s2);
 	if (s1 == NULL || s2 == NULL)
 		return (NULL);
+	len = ft_strlen(s1) + ft_strlen(s2);
 	str = malloc(sizeof(char) * (len + 1));
 	if (str == NULL)
 		return (NULL);

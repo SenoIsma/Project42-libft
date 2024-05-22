@@ -6,7 +6,7 @@
 /*   By: ibouhlel <ibouhlel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/22 09:27:59 by ibouhlel          #+#    #+#             */
-/*   Updated: 2024/05/22 11:29:53 by ibouhlel         ###   ########.fr       */
+/*   Updated: 2024/05/22 15:10:55 by ibouhlel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	ft_lstsize(t_list *lst)
 {
-	int	i;
+	int		i;
 	t_list	*block;
 
 	i = 0;
@@ -28,4 +28,3 @@ int	ft_lstsize(t_list *lst)
 	}
 	return (i);
 }
-

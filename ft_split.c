@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ibouhlel <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: ibouhlel <ibouhlel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/20 18:36:52 by ibouhlel          #+#    #+#             */
-/*   Updated: 2024/05/20 18:45:15 by ibouhlel         ###   ########.fr       */
+/*   Updated: 2024/05/22 16:45:09 by ibouhlel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,18 +52,14 @@ static char	*copy_word(char const *s, int start, int end)
 	return (word);
 }
 
-char	**ft_split(char const *s, char c)
+static char	**fill_strs(char const *s, char c, char **strs)
 {
-	int		i;
-	int		j;
-	int		k;
-	char	**strs;
+	int	i;
+	int	j;
+	int	k;
 
 	i = 0;
 	j = 0;
-	strs = malloc(sizeof(char *) * (count_words(s, c) + 1));
-	if (!strs)
-		return (NULL);
 	while (s[i] != '\0')
 	{
 		if (s[i] != c)
@@ -78,5 +74,22 @@ char	**ft_split(char const *s, char c)
 			i++;
 	}
 	strs[j] = NULL;
+	return (strs);
+}
+
+char	**ft_split(char const *s, char c)
+{
+	int		i;
+	int		j;
+	char	**strs;
+
+	i = 0;
+	j = 0;
+	if (!s)
+		return (NULL);
+	strs = malloc(sizeof(char *) * (count_words(s, c) + 1));
+	if (!strs)
+		return (NULL);
+	strs = fill_strs(s, c, strs);
 	return (strs);
 }
